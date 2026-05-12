@@ -1,0 +1,28 @@
+services:  
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tickora
+      POSTGRES_PASSWORD: tickora123
+      POSTGRES_DB: tickora_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+      build: .
+      ports:
+        - "3000:3000"
+      volumes:
+        - .:/usr/src
+      depends_on:
+        - db
+      environment:
+        DATABASE_HOST: db
+        DATABASE_USERNAME: tickora
+        DATABASE_PASSWORD: tickora123
+        RAILS_ENV: development
+
+volumes:
+  postgres_data:
